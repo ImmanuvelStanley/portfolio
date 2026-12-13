@@ -652,7 +652,7 @@ Signature Products: Elementro (elementro.dev) &amp; AuraTrade (60fps Canvas stoc
     contact: () => `
 <span class="terminal-output highlight">DIRECT COMMUNICATION CHANNELS:</span>
 Email: immanuvelstanley@gmail.com
-LinkedIn: linkedin.com/in/immanuvel-stanley-308881271
+LinkedIn: linkedin.com/in/immanuvelstanley
 GitHub: github.com/ImmanuvelStanley
 Response Time: Guaranteed reply within 24 hours.
 `

@@ -112,7 +112,7 @@ To run this project locally on your machine:
 
 - **Engineer:** Immanuvel Stanley A
 - **Email:** [immanuvelstanley@gmail.com](mailto:immanuvelstanley@gmail.com)
-- **LinkedIn:** [linkedin.com/in/immanuvelstanley](https://linkedin.com)
+- **LinkedIn:** [linkedin.com/in/immanuvelstanley](https://www.linkedin.com/in/immanuvelstanley/)
 - **GitHub:** [@ImmanuvelStanley](https://github.com/ImmanuvelStanley)
 
 ---
