@@ -22,7 +22,7 @@ function toggleMenu(open){
   nav.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  if(open) $('a',nav).focus();
+  if(open) $('a',nav).focus({preventScroll:true});
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
 document.addEventListener('click', e => {if(!menu.contains(e.target))toggleMenu(false)});
