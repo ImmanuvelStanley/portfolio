@@ -45,8 +45,8 @@ nav a[aria-current]:after{transform:translateX(-50%) scale(1)}
 .icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:17px;flex:none}
 .icon-btn:hover,.social a:hover{background:var(--tint);color:var(--blue)}
 .theme:hover{transform:rotate(-18deg)}
-.mobile,.theme .sun,[data-theme=dark] .theme .moon,.menu .close,.menu[aria-expanded=true] .ico.menu,.pause-btn .play,.paused .pause-btn .pause{display:none}
-[data-theme=dark] .theme .sun,.menu[aria-expanded=true] .close,.paused .pause-btn .play{display:block}
+.mobile,.theme .sun,[data-theme=dark] .theme .moon,.menu .close,.menu[aria-expanded=true] .ico.menu{display:none}
+[data-theme=dark] .theme .sun,.menu[aria-expanded=true] .close{display:block}
 .btn{display:inline-flex;justify-content:center;gap:12px;min-height:54px;padding:0 25px;font-size:16px;letter-spacing:-.015em;border-radius:999px;white-space:nowrap;border:1px solid transparent}
 .dark{background:var(--ink);color:var(--bg);min-height:44px;padding:0 20px;font-size:14px;gap:10px}
 .blue,.dark:hover{color:white;background:#2856ed;box-shadow:0 6px 16px #1244da22}
@@ -286,7 +286,7 @@ html.paused{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition:none!important}
-.pause-btn{display:none!important}}
+}
 
 .sub h1 em{font-style:normal}
 
@@ -506,9 +506,6 @@ body{isolation:isolate}
 .ribbon[aria-pressed=true] .float-icon span{max-width:8em;margin-inline-start:10px;opacity:1}
 .ribbon[aria-pressed=true] .ts span{margin-inline:0 10px}
 .ribbon[aria-pressed=true] .fold{transform:perspective(980px) rotateY(-10deg) rotateX(9deg) scale(.92)}
-footer .pause-btn{font-size:13px;display:flex;align-items:center;gap:6px;min-height:44px;padding-inline:8px;border-radius:12px}
-footer .pause-btn:hover{color:var(--blue);background:var(--tint)}
-footer .pause-btn span{white-space:nowrap}
 @keyframes drift{from{transform:translate3d(-4%,3%,0) scale(1.04)}to{transform:translate3d(5%,-6%,0) scale(1.14)}}
 @keyframes stream{from{transform:translate3d(-2%,4%,0) rotate(-3deg)}to{transform:translate3d(3%,-5%,0) rotate(3deg)}}
 @keyframes counterflow{from{transform:scaleY(-1) translate3d(2%,-7%,0)}to{transform:scaleY(-1) translate3d(-4%,7%,0)}}
@@ -538,3 +535,58 @@ footer .pause-btn span{white-space:nowrap}
 #hero.out-of-view :is(.fold,.float-icon,.gleam),
 #hero.out-of-view :is(.stage,.currents)::before,
 #hero.out-of-view :is(.stage,.currents,.shine,.status i)::after{animation-play-state:paused}
+
+/* Hero signature: staggered arrival, then a small pointer-responsive lift. */
+@property --name-strength {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+#hero .hero-name { --name-strength:0%; }
+#hero .hero-name > .name-line {
+  animation: signatureReveal 1s var(--snap) backwards;
+}
+#hero .hero-name > .name-line + .name-line { animation-delay: .14s; }
+#hero .name-inner { display:inline-block; }
+@keyframes signatureReveal {
+  from { opacity:0; transform:translate3d(0,.24em,0); filter:blur(5px); }
+  to { opacity:1; transform:none; filter:blur(0); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #hero .hero-name { transition:--name-strength .45s var(--snap); }
+  #hero .hero-name.name-active { --name-strength:72%; }
+  #hero .name-inner {
+    transform:translate3d(var(--name-x,0px),var(--name-y,0px),0);
+    transition:transform .55s var(--snap);
+  }
+  #hero .name-line + .name-line .name-inner {
+    transform:translate3d(calc(var(--name-x,0px) * -.65),calc(var(--name-y,0px) * -.65),0);
+  }
+  #hero .name-active .name-inner { transition-duration:.22s; }
+  @supports ((background-clip:text) or (-webkit-background-clip:text)) and (color:color-mix(in srgb, black, blue)) {
+    #hero .name-word {
+      background-image:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),color-mix(in srgb,var(--ink),var(--blue) var(--name-strength)),var(--ink) 1.4em);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+  }
+}
+@media (forced-colors:active) {
+  #hero .name-word { background:none; color:CanvasText; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #hero .name-inner { transform:none; }
+}
+
+/* With no manual pause control, unattended motion settles within five seconds. */
+.atmosphere::before,.atmosphere::after,.currents::before,.currents::after,
+.stage::before,.stage::after,.gleam,.fold,.shine::after,.float-icon {
+  animation-duration:4.4s;
+  animation-iteration-count:1;
+  animation-fill-mode:both;
+}
+.status i::after,.leds i,.signals {
+  animation-iteration-count:1;
+  animation-duration:4s;
+}

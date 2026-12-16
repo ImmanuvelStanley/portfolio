@@ -94,6 +94,52 @@ if(hero && 'IntersectionObserver' in window){
   },{rootMargin:'60px 0px'}).observe(hero);
 }
 
+// The title itself stays stationary as a hit target; only its inner lines move.
+const heroName = $('.hero-name');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+let resetName = () => {};
+if(heroName){
+  const words=all('.name-word',heroName);
+  let frame=0, pointer=null;
+  resetName=()=>{
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;pointer=null;
+    heroName.classList.remove('name-active');
+    heroName.style.removeProperty('--name-x');
+    heroName.style.removeProperty('--name-y');
+    for(const word of words){
+      word.style.removeProperty('--spot-x');
+      word.style.removeProperty('--spot-y');
+    }
+  };
+  const paint=()=>{
+    frame=0;
+    if(!pointer || !motion() || !finePointer.matches){resetName();return}
+    const {x,y}=pointer;
+    const bounds=heroName.getBoundingClientRect();
+    if(!bounds.width || !bounds.height)return;
+    const clamp=v=>Math.max(-1,Math.min(1,v));
+    heroName.style.setProperty('--name-x',clamp((x-bounds.left)/bounds.width*2-1)*6+'px');
+    heroName.style.setProperty('--name-y',clamp((y-bounds.top)/bounds.height*2-1)*5+'px');
+    for(const word of words){
+      const box=word.getBoundingClientRect();
+      word.style.setProperty('--spot-x',x-box.left+'px');
+      word.style.setProperty('--spot-y',y-box.top+'px');
+    }
+    heroName.classList.add('name-active');
+  };
+  heroName.addEventListener('pointermove',e=>{
+    if(!motion() || !finePointer.matches || e.pointerType==='touch')return;
+    pointer={x:e.clientX,y:e.clientY};
+    if(!frame)frame=requestAnimationFrame(paint);
+  },{passive:true});
+  heroName.addEventListener('pointerleave',resetName);
+  heroName.addEventListener('pointercancel',resetName);
+  finePointer.addEventListener('change',resetName);
+  addEventListener('blur',resetName);
+  addEventListener('scroll',resetName,{passive:true});
+}
+
 const ribbon = $('.ribbon');
 if(ribbon){
   // Tap to reveal the technologies. Pointer movement tilts the ribbon.
@@ -240,7 +286,7 @@ if(canvas){
     noise:'Signal noise. Look for short spikes between the pulses on both lines.',
     loss:'Termination fault. Notice the oscillations immediately after each transition.'
   };
-  let mode='normal',frame=0,visible=true;
+  let mode='normal',frame=0,visible=true,motionUntil=0;
   function plot(time){
     const phase=motion()?Math.floor(time/45):0;
     pen.clearRect(0,0,1200,320);
@@ -262,9 +308,9 @@ if(canvas){
       }
       pen.stroke();
     }
-    if(motion()&&visible)frame=requestAnimationFrame(plot);
+    if(motion()&&visible&&time<motionUntil)frame=requestAnimationFrame(plot);
   }
-  refreshScope=()=>{cancelAnimationFrame(frame);plot(performance.now())};
+  refreshScope=()=>{cancelAnimationFrame(frame);const now=performance.now();motionUntil=now+4400;plot(now)};
   function select(modeName){
     mode=modeName;
     $('#explain').textContent=notes[mode];
@@ -278,19 +324,11 @@ if(canvas){
 function updateMotion(){
   syncNavigation();
   if(!motion()){
+    resetName();
     ribbon?.removeAttribute('style');
     all('.played').forEach(el=>el.classList.remove('played'));
   }
-  all('.pause-btn').forEach(b=>{
-    const label=motion()?'Pause animations':'Resume animations';
-    b.setAttribute('aria-label',label);
-    $('span',b).textContent=label;
-  });
   refreshScope();
 }
-all('.pause-btn').forEach(b=>b.onclick=()=>{
-  remember('stopMotion',String(html.classList.toggle('paused')));
-  updateMotion();
-});
 reduced.addEventListener('change',updateMotion);
 updateMotion();
