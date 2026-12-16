@@ -590,3 +590,38 @@ body{isolation:isolate}
   animation-iteration-count:1;
   animation-duration:4s;
 }
+
+/* Expanded project case studies — scoped to the existing project dialogs. */
+dialog[id^="case-"]{max-width:min(860px,94vw);max-height:90svh}
+dialog[id^="case-"] .modal-head{border-bottom:1px solid var(--stroke)}
+dialog[id^="case-"] .modal-inner{padding-top:24px}
+dialog[id^="case-"] .modal-inner>h2{margin-bottom:4px}
+.case-category{color:var(--blue);font:700 13px/1.5 var(--font);margin:0 0 12px}
+dialog[id^="case-"] .modal-inner>.tags{flex-wrap:wrap;margin-bottom:20px}
+dialog[id^="case-"] .modal-inner>img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;border:1px solid var(--stroke)}
+.case-content{display:grid;gap:30px;margin-top:30px}
+.case-content>section{min-width:0}
+.case-content>section+section{border-top:1px solid var(--stroke);padding-top:26px}
+.case-eyebrow{font:700 11px/1.5 var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:8px}
+.case-content h3{font-size:clamp(20px,3vw,26px);margin:0 0 10px;line-height:1.25}
+.case-content p{margin:0;line-height:1.7;overflow-wrap:anywhere}
+.case-challenge{border-left:3px solid var(--blue);background:var(--tint);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:18px}
+.case-challenge strong,.case-feature-grid strong{font:700 15px/1.45 var(--font);color:var(--ink)}
+.case-challenge p{margin-top:4px;font-size:14px}
+.case-feature-grid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-feature-grid li{border:1px solid var(--stroke);border-radius:14px;background:var(--tint);padding:16px;min-width:0}
+.case-feature-grid li p{font-size:14px;line-height:1.6;margin-top:6px}
+.case-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:16px 0 26px;padding:0}
+.case-flow li{display:grid;align-content:start;gap:7px;border:1px solid var(--stroke);border-radius:12px;padding:12px;background:var(--tint);min-width:0}
+.case-flow li span{font:700 11px var(--font);color:var(--blue)}
+.case-flow li strong{font:700 13px/1.45 var(--font);overflow-wrap:anywhere}
+.case-content .case-note{font-size:13px;margin-top:16px;border:1px solid var(--stroke);border-radius:12px;padding:12px 14px;background:var(--tint)}
+dialog[id^="case-"] .modal-inner>.links{border-top:1px solid var(--stroke);padding-top:20px;flex-wrap:wrap;gap:14px 22px}
+@media(max-width:560px){
+  dialog[id^="case-"]{max-height:92svh;border-radius:18px}
+  .case-content{gap:24px}
+  .case-content>section+section{padding-top:20px}
+  .case-feature-grid{grid-template-columns:1fr}
+  .case-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-feature-grid li{padding:14px}
+}
