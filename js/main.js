@@ -38,6 +38,7 @@ let last, ticking=false;
 function syncNavigation(){
   ticking=false;
   bar.classList.toggle('stuck',scrollY>10);
+  bar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(html.scrollHeight-innerHeight,1))));
   let current;
   for(const [a,section] of sections) if(section && section.getBoundingClientRect().top < innerHeight*.34) current=a;
   if(innerHeight+scrollY>=html.scrollHeight-4 && $('#contact')) current=$('nav .mobile');
@@ -66,20 +67,41 @@ if(sculpture){
   };
   sculpture.onpointerleave=()=>sculpture.removeAttribute('style');
 }
+// Give each content group a short entrance when it comes into view.
+const effects = [
+  ['.filters, .sub .links, .sub .actions, .sub .back', 'settle'],
+  ['.summary h3, .brief h3, .modal-inner h3', 'slide'],
+  ['.summary p, .sub p, .lab p, .brief p, .modal-inner p', 'enter'],
+  ['.skill .tags li, .summary .tags li, .brief .tags li, .demo label', 'pop'],
+  ['.meta, .summary .links > *, .textlink, .email', 'sweep'],
+  ['form label, form button, .scope, .demo', 'fieldIn'],
+  ['.timeline strong, .timeline p', 'slide'],
+  ['.social a, footer .wrap > span, footer .wrap > a', 'settle']
+];
 if('IntersectionObserver' in window){
   const reveal = new IntersectionObserver(entries => {
     let stagger=0;
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      const el=entry.target;
+    for(const {target:el,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      reveal.unobserve(el);
+      if(!motion() || el.matches(':focus-within'))continue;
       const fx=el.dataset.fx;
       el.style.setProperty('--fx',fx==='rise'?'enter':fx);
-      el.style.setProperty('--delay',Math.min(4,stagger++)*55+'ms');
+      el.style.setProperty('--delay',Math.min(5,stagger++)*45+'ms');
       el.classList.add('played');
-      el.addEventListener('animationend',()=>el.classList.remove('played'),{once:true});
-      reveal.unobserve(el);
+      const finish=event=>{
+        if(event.target!==el)return;
+        el.classList.remove('played');
+        el.removeEventListener('animationend',finish);
+        el.removeEventListener('animationcancel',finish);
+      };
+      el.addEventListener('animationend',finish);
+      el.addEventListener('animationcancel',finish);
     }
-  },{threshold:0.04});
+  },{threshold:0.035});
+  for(const [selector,fx] of effects) {
+    all(selector).forEach(el=>{if(!el.dataset.fx)el.dataset.fx=fx});
+  }
   all('[data-fx]').forEach(el=>reveal.observe(el));
 }
 
@@ -211,7 +233,10 @@ if(canvas){
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshScope()}).observe(canvas);
 }
 function updateMotion(){
-  if(!motion())sculpture?.removeAttribute('style');
+  if(!motion()){
+    sculpture?.removeAttribute('style');
+    all('.played').forEach(el=>el.classList.remove('played'));
+  }
   all('.pause-btn').forEach(b=>b.setAttribute('aria-label',motion()?'Pause animations':'Resume animations'));
   refreshScope();
 }
