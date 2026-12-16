@@ -264,7 +264,12 @@ html{scroll-behavior:auto}
 @media(max-width:470px){.tools{gap:1px}.tools .dark{margin-left:1px;min-height:40px;padding:0 13px}}
 @media(max-width:360px){.tools .icon-btn{width:36px}.tools .dark{font-size:13px;gap:5px;padding:0 10px}}
 .wrap-skills .block{border-bottom:1px solid var(--stroke)}
-.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:38px;align-items:stretch}
+.skill-grid{display:grid;gap:22px;margin-top:38px;align-items:stretch}
+@media(min-width:1071px){
+  .skill-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .skill{grid-column:span 2}
+  .skill:nth-last-child(-n+2){grid-column:span 3}
+}
 .skill{display:flex;flex-direction:column;background:var(--surface);border-radius:22px;border:1px solid var(--stroke);padding:26px;transition:border-color .3s,box-shadow .3s,translate .32s var(--snap)}
 .skill h3{font-size:clamp(19px,1.55vw,23px);display:flex;align-items:center;gap:12px;min-height:38px;letter-spacing:-.038em}
 .skill h3 img{object-fit:contain;flex:none;height:32px;transition:transform .6s var(--snap)}
