@@ -18,8 +18,8 @@ a,button,.ico{transition:color .2s,background .24s,transform .32s var(--snap),bo
 .ico{width:1.2em;height:1.2em;flex:none}
 strong,h1,h2,h3,.btn,.links,.textlink,.logos,.email,.credentials span,summary{font-family:var(--font);font-weight:700;letter-spacing:-.025em}
 h1,h2,h3{text-wrap:balance;line-height:1.12}
-h2{font-size:clamp(40px,4.4vw,66px);letter-spacing:-.062em}
-h2 span,.dot{color:var(--blue)}
+h2,.sub h1{margin:0;line-height:1.12;font-size:clamp(40px,4.4vw,66px);letter-spacing:-.062em}
+h2 span,.sub h1 em,.dot{color:var(--blue)}
 h3{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.047em}
 p{color:var(--muted);text-wrap:pretty}
 a:hover,.textlink,.links button,.intro .kicker{color:var(--blue)}
@@ -63,7 +63,7 @@ nav a[aria-current]:after{transform:translateX(-50%) scale(1)}
 .status i{width:9px;height:9px;border-radius:50%;background:#10b87b;box-shadow:0 0 0 5px #21c79418;margin:0 5px;position:relative}
 .status i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #0abd73;animation:pulse 3.2s infinite}
 .status b{width:1px;height:14px;background:var(--stroke);margin:0 7px}
-h1{font-size:clamp(68px,7.55vw,106px);line-height:1.01;letter-spacing:-.076em;margin:26px 0 24px -0.052em}
+h1{font-size:clamp(68px,7.55vw,106px);line-height:1.01;letter-spacing:-.062em;margin:26px 0 24px -0.052em}
 h1>span{display:block;animation:name .95s var(--snap) both}
 h1>span+span{animation-delay:.105s}
 .copy p{font-size:clamp(18px,1.42vw,21px);max-width:26em;letter-spacing:-.026em;line-height:1.6;animation:enter .85s .16s var(--snap) both}
@@ -90,7 +90,7 @@ h1>span+span{animation-delay:.105s}
 .orbit{position:absolute;inset:4%;border:1px solid #648af744;border-radius:50%;animation:spin 32s linear infinite;pointer-events:none}
 .orbit i,.dotfield i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 25% 15%,#b7e0ff,#3869f5 50%,#2244bb);box-shadow:0 4px 9px #2454ff24}
 .o1 i{width:15px;height:15px;top:calc(14.645% - 7.5px);right:calc(14.645% - 7.5px)}
-.o2{inset:-4%;border-style:dashed;border-color:#6c87d32e;animation-duration:44s;animation-direction:reverse}
+.o2{inset:-2.5%;border-style:dashed;border-color:#6c87d32e;animation-duration:44s;animation-direction:reverse}
 .o2 i{width:9px;height:9px;bottom:calc(14.645% - 4.5px);left:calc(14.645% - 4.5px)}
 .dotfield{position:absolute;inset:0;pointer-events:none}
 .dotfield i{width:8px;height:8px;top:22%;left:8%;animation:float 5s ease-in-out infinite}
@@ -213,6 +213,7 @@ canvas{display:block;width:100%;height:clamp(160px,25vw,330px);margin-bottom:10p
 .scope span+span{color:#ffd084;margin-left:18px}
 .scope .pause-btn{color:white;display:inline-grid;margin-left:12px}
 .scope .pause-btn:hover{background:#ffffff18}
+@keyframes menuIn{from{opacity:0;translate:0 -8px}}
 @keyframes enter{from{opacity:0;transform:translateY(18px)}}
 @keyframes name{from{opacity:0;transform:translateY(30px);clip-path:inset(0 0 90% 0)}to{clip-path:inset(-25%)}}
 @keyframes arrive{from{opacity:0;transform:scale(.9) rotate(-4deg)}}
@@ -236,7 +237,7 @@ canvas{display:block;width:100%;height:clamp(160px,25vw,330px);margin-bottom:10p
 @media(max-width:900px){
 :root{--header:68px}.brand svg{width:42px}.mobile{display:grid}
 nav{display:none;position:absolute;top:100%;width:100%;background:var(--bg);padding:12px;box-shadow:0 16px 32px #10182d15;border:1px solid var(--stroke);border-radius:20px}
-nav.open{display:grid;gap:0;animation:enter .24s var(--snap)}
+nav.open{display:grid;gap:0;max-height:calc(100svh - var(--header) - 14px);overflow:auto;animation:menuIn .24s var(--snap)}
 nav a{padding:12px}nav a:after{display:none}
 h1{font-size:8vw}.hero-grid{grid-template-columns:53% 47%}
 .hint{bottom:-11%}.copy p{font-size:17px}.btn{padding-inline:19px;min-height:48px;font-size:15px}
@@ -285,3 +286,10 @@ html.paused{scroll-behavior:auto}
 html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition:none!important}
 .pause-btn{display:none!important}}
+
+.sub h1 em{font-style:normal}
+.stage .hint{bottom:-7.5%}
+#response a{text-decoration:underline;color:var(--blue)}
+@media(max-width:900px){.stage .hint{bottom:-10%}}
+@media(max-width:720px){.stage .hint{bottom:-8%}.copy{max-width:100%}.copy .social a{width:42px;height:42px}.hint .pause-btn{height:40px;width:40px}}
+@media(max-width:370px){.wrap{width:92%}.copy .actions{gap:6px}.actions .btn{font-size:13px;padding-inline:13px}.status{font-size:11px}.email{font-size:14px}.sub h1{font-size:36px}}
