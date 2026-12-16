@@ -18,5 +18,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/assets/images/immanuvel.jpg",
+      "destination": "/assets/images/immanuvel.webp",
+      "permanent": false
+    }
   ]
 }
