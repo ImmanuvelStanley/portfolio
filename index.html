@@ -17,19 +17,18 @@ addEventListener('pageshow',()=>requestAnimationFrame(()=>document.documentEleme
 try{
   const root=document.documentElement;
   root.dataset.theme=localStorage.portfolioTheme||'dark';
-  root.classList.toggle('paused',localStorage.portfolioMotion==='off')
 }catch{}
 </script>
-<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/style.css?v=studio1">
 <script defer src="js/main.js"></script>
-<script defer src="js/orbit.js"></script>
+<script defer src="js/studio.js"></script>
 <script defer src="js/scanner.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#hero" aria-label="Immanuvel Stanley home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 44" fill="currentColor"><path d="M12 3h11L11 41H0zM39 3h23l-3 10H38l-1.5 4H49q10 0 7 9l-2 6q-3 9-13 9H16l3-10h23l1.5-4H31Q21 27 24 18l2-6Q29 3 39 3"/></svg></a>
-<nav id="nav" aria-label="Main"><a href="#hero">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#automotive">Automotive</a><a class="mobile" href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="Main"><a href="#hero">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#automotive">Automotive</a><a class="mobile" href="#contact">Contact</a></nav>
 <div class="tools"><button class="theme icon-btn" aria-label="Switch theme"><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button><a class="btn dark" href="#contact">Let’s talk <svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <button class="menu icon-btn mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 </div><div class="progress" aria-hidden="true"></div></header>
@@ -39,45 +38,112 @@ try{
   <div class="wrap hero-grid">
     <div class="copy">
       <div class="status"><i></i>Available for work</div>
-      <h1 class="signature"><span>Immanuvel</span> <span>Stanley A.</span></h1>
+      <h1 class="signature"><span>Immanuvel</span> <span>Stanley.A</span></h1>
       <div class="role">Full-stack developer</div>
       <p>I build real-time dashboards, web apps and AI tools with React, TypeScript and Python.</p>
       <div class="actions"><a class="btn blue" href="#projects">View projects <svg class="ico down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="btn outline" href="resume.html"><svg class="ico pdf" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M13 2v6h6 M9 12h6m-6 5h4"/></svg> Résumé</a></div>
     </div>
-    <div class="stage">
-      <button class="motion icon-btn" type="button" aria-label="Pause animations" hidden>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/>
-          <path class="play" d="M6 4 20 12 6 20Z"/>
+    <div class="stage" aria-hidden="true">
+      <div class="studio">
+        <img class="desk" src="assets/art/studio.svg" width="720" height="620" alt="" fetchpriority="high">
+        <svg class="insights" viewBox="0 0 210 210" fill="none">
+          <defs>
+            <linearGradient id="glass" x2=".8" y2="1">
+              <stop stop-color="#6754af" stop-opacity=".98"/><stop offset="1" stop-color="#201d4f" stop-opacity=".97"/>
+            </linearGradient>
+            <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#76fae9" stop-opacity=".56"/><stop offset="1" stop-color="#5dfde9" stop-opacity="0"/></linearGradient>
+            <linearGradient id="bevel" x2="1" y2=".3"><stop stop-color="#f9bfff"/><stop offset=".7" stop-color="#8271fd"/><stop offset="1" stop-color="#7adfff"/></linearGradient>
+          </defs>
+          <g transform="matrix(1 .33 0 1 10 3)">
+            <rect x="5" y="-2" width="185" height="139" rx="15" fill="#5845a2"/>
+            <rect y="1" width="185" height="139" rx="15" fill="url(#glass)" stroke="url(#bevel)" stroke-width="2"/>
+            <g stroke-linecap="round"><path d="M18 19h31" stroke="#c7baff" stroke-width="6"/><path d="M60 19h17" stroke="#9989e4" stroke-width="6"/>
+              <path d="M151 20h14m-6-6 6 6-6 6" stroke="#65f8e7" stroke-width="3"/></g>
+            <path d="M17 40h150M17 65h150M17 90h150M17 115h150M42 40v75m31-75v75m31-75v75m31-75v75" stroke="#b5aafa" stroke-opacity=".18"/>
+            <path d="M17 99 37 82 53 90 76 60 91 76 106 65 118 71 142 43 155 50 168 35V116H17Z" fill="url(#fade)"/>
+            <path class="trend" pathLength="1" d="M17 99 37 82 53 90 76 60 91 76 106 65 118 71 142 43 155 50 168 35" stroke="#64fce3" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M23 113v-5m12 5V99m12 14v-8m12 8V96m12 17V87m12 26v-10m12 10V97m12 16v-8m12 8V92m12 21V84m12 29V94m12 19V77m12 36V66" stroke="#8afff0" stroke-opacity=".65" stroke-width="6"/>
+            <circle class="ticker" cx="168" cy="35" r="10" fill="#73ffe9" fill-opacity=".34"/><circle cx="168" cy="35" r="5" fill="#a3fff1"/>
+          </g>
         </svg>
-      </button>
+        <svg class="code-tile" viewBox="0 0 126 144" fill="none">
+          <defs>
+            <linearGradient id="tile" x2=".7" y2="1">
+              <stop stop-color="#e4bcff"/><stop offset=".38" stop-color="#9965ff"/><stop offset="1" stop-color="#4932e6"/>
+            </linearGradient>
+          </defs>
+          <g transform="matrix(1 -.32 0 1 4 38)">
+            <rect x="8" y="6" width="109" height="94" rx="19" fill="#4625a9" stroke="#b18afb" stroke-width="2"/>
+            <rect width="109" height="94" rx="19" fill="url(#tile)" stroke="#ead4ff" stroke-width="2"/>
+            <path d="M33 32 16 47l17 15m42-30 17 15-17 15M62 21 46 73" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
   <div class="wrap hero-foot">
     <div class="social"><a href="https://github.com/ImmanuvelStanley" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a><a href="https://www.linkedin.com/in/immanuvelstanley/" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M5 9v10h3V9zm1.5-4.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M10 9v10h3v-5.4c0-2.9 3.4-3.1 3.4 0V19h3v-6.3c0-4.9-5.2-4.6-6.5-2.4V9z" fill-rule="evenodd"/></svg></a><a href="mailto:immanuvelstanley@gmail.com" aria-label="Email Immanuvel" title="Email"><svg class="ico mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></a></div>
-    <a class="explore" href="#projects"><span></span>Scroll to explore</a>
+    <a class="explore" href="#about"><span></span>Scroll to explore</a>
     <div class="location"><svg class="ico pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Chennai, India</div>
   </div>
 </section>
+<section class="tinted" id="about"><div class="wrap block about">
+<figure data-fx="portrait"><img src="assets/images/immanuvel.webp" srcset="assets/images/compact/immanuvel.webp 800w, assets/images/immanuvel.webp 1592w" sizes="(max-width:720px) 90vw, (max-width:1100px) 35vw, 380px" alt="Immanuvel Stanley A" loading="lazy" decoding="async" width="1592" height="2048"></figure>
+<div><div class="intro" data-fx="headline"><div class="kicker">Introduction</div><h2>About me<span>.</span></h2></div>
+<p data-fx="rise">I’m Immanuvel, a Computer Science graduate from Chennai. I like building interfaces that make complex data easier to understand, from live market charts to visual explanations of AI predictions.</p>
+<div id="beyond-code" data-fx="rise"><p>I also trained in automotive electrical diagnostics. I debug software the same way I trace a fault through a wiring diagram. I reproduce the problem, follow the signal and test one assumption at a time.</p>
+<a href="#automotive" class="textlink">Try the automotive demo <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></section>
+<section class="wrap-skills" id="skills"><div class="wrap block"><div class="intro" data-fx="headline"><div class="kicker">Tools I use</div><h2>Technical skills<span>.</span></h2></div><div class="skill-grid">
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/react.svg" alt="" width="32" height="32" loading="lazy">Frontend</h3>
+<ul class="tags"><li>React</li><li>Next.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I built reusable React views for AuraTrade’s watchlists and charts.</p></div></details>
+</article>
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/typescript.svg" alt="" width="32" height="32" loading="lazy">Programming</h3>
+<ul class="tags"><li>TypeScript</li><li>Python</li><li>JavaScript</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I used TypeScript to keep Elementro’s editor and preview in sync.</p></div></details>
+</article>
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/nodejs.svg" alt="" width="32" height="32" loading="lazy">Backend &amp; APIs</h3>
+<ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>Django</li><li>REST</li><li>Socket.IO</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>In AuraTrade, Socket.IO delivers price changes while REST requests load saved data.</p></div></details>
+</article>
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/mysql.svg" alt="" width="32" height="32" loading="lazy">Databases</h3>
+<ul class="tags"><li>SQL</li><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li>PostgreSQL</li><li>Redis</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I worked with relational data in MySQL during my internship at SkyllX.</p></div></details>
+</article>
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/python.svg" alt="" width="32" height="32" loading="lazy">AI &amp; machine learning</h3>
+<ul class="tags"><li>OpenAI API</li><li>LangChain</li><li>PyTorch</li><li>OpenCV</li><li>Pandas</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I built a generative AI capstone and used Grad-CAM to visualise how a model processes images.</p></div></details>
+</article>
+<article class="skill" data-fx="skill">
+<h3><img src="assets/images/icons/figma.svg" alt="" width="32" height="32" loading="lazy">Design &amp; delivery</h3>
+<ul class="tags"><li>Figma</li><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Vercel</li><li>AWS fundamentals</li></ul>
+<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>At Retech Solutions I refined Figma prototypes for three products and helped test the resulting features.</p></div></details>
+</article></div></div></section>
+
 <section class="block wrap" id="projects"><div class="section-top"><div class="intro" data-fx="headline"><div class="kicker">Portfolio</div><h2>Selected projects<span>.</span></h2></div><div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="web">Web</button><button aria-pressed="false" data-filter="ai">AI</button></div></div><div class="cards">
 <article data-fx="card" data-kind="web · real-time data" class="project auratrade">
-<button class="preview" data-open="auratrade" aria-label="Open AuraTrade case study"><img src="assets/images/auratrade.webp" alt="AuraTrade project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
+<button class="preview" data-open="auratrade" aria-label="Open AuraTrade case study"><img src="assets/images/auratrade.webp" srcset="assets/images/compact/auratrade.webp 800w, assets/images/auratrade.webp 1376w" sizes="(max-width:720px) 90vw, (max-width:1370px) 48vw, 650px" alt="AuraTrade project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
 <div class="summary"><div class="meta">Web · Real-time data</div><h3>AuraTrade</h3><p>A market dashboard for following prices, setting alerts and practising trades with a virtual balance.</p><ul class="tags"><li>React</li><li>Node.js</li><li>Socket.IO</li><li>MongoDB</li></ul>
 <div class="links"><button data-open="auratrade">Case study <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a href="https://www.auratrade.in/">Live demo <svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/ImmanuvelStanley/Auratrade">GitHub <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a></div></div></article>
 <article data-fx="card" data-kind="web · ai" class="project codeplus">
-<button class="preview" data-open="codeplus" aria-label="Open CodePlus case study"><img src="assets/images/codeplus.webp" alt="CodePlus project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
+<button class="preview" data-open="codeplus" aria-label="Open CodePlus case study"><img src="assets/images/codeplus.webp" srcset="assets/images/compact/codeplus.webp 800w, assets/images/codeplus.webp 1376w" sizes="(max-width:720px) 90vw, (max-width:1370px) 48vw, 650px" alt="CodePlus project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
 <div class="summary"><div class="meta">Web · AI</div><h3>CodePlus</h3><p>A code review tool that compares suggested edits with the original code, line by line.</p><ul class="tags"><li>React</li><li>Express</li><li>CodeMirror</li></ul>
 <div class="links"><button data-open="codeplus">Case study <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a href="https://codeplus-two.vercel.app/">Live demo <svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div></article>
 <article data-fx="card" data-kind="web · developer tools" class="project elementro">
-<button class="preview" data-open="elementro" aria-label="Open Elementro case study"><img src="assets/images/elementro.webp" alt="Elementro project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
+<button class="preview" data-open="elementro" aria-label="Open Elementro case study"><img src="assets/images/elementro.webp" srcset="assets/images/compact/elementro.webp 800w, assets/images/elementro.webp 1376w" sizes="(max-width:720px) 90vw, (max-width:1370px) 48vw, 650px" alt="Elementro project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
 <div class="summary"><div class="meta">Web · Developer tools</div><h3>Elementro</h3><p>A React playground with a live preview that updates as you edit a component.</p><ul class="tags"><li>React</li><li>Next.js</li><li>TypeScript</li></ul>
 <div class="links"><button data-open="elementro">Case study <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></article>
 <article data-fx="card" data-kind="ai · routing" class="project ecogenai">
-<button class="preview" data-open="ecogenai" aria-label="Open EcogenAI case study"><img src="assets/images/ecogenai.webp" alt="EcogenAI project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
+<button class="preview" data-open="ecogenai" aria-label="Open EcogenAI case study"><img src="assets/images/ecogenai.webp" srcset="assets/images/compact/ecogenai.webp 800w, assets/images/ecogenai.webp 1376w" sizes="(max-width:720px) 90vw, (max-width:1370px) 48vw, 650px" alt="EcogenAI project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
 <div class="summary"><div class="meta">AI · Routing</div><h3>EcogenAI</h3><p>A route planning prototype that compares journey time and fuel use for delivery fleets.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>PyTorch</li></ul>
 <div class="links"><button data-open="ecogenai">Case study <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a href="https://github.com/ImmanuvelStanley/EcogenAI">GitHub <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a></div></div></article>
 <article data-fx="card" data-kind="ai · computer vision" class="project medvision">
-<button class="preview" data-open="medvision" aria-label="Open MedVision case study"><img src="assets/images/medvision.webp" alt="MedVision project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
+<button class="preview" data-open="medvision" aria-label="Open MedVision case study"><img src="assets/images/medvision.webp" srcset="assets/images/compact/medvision.webp 800w, assets/images/medvision.webp 1376w" sizes="(max-width:720px) 90vw, (max-width:1370px) 48vw, 650px" alt="MedVision project preview" loading="lazy" decoding="async" width="1376" height="768"><span><svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>
 <div class="summary"><div class="meta">AI · Computer vision</div><h3>MedVision</h3><p>A research prototype that visualises which regions of a chest X-ray influenced a model’s prediction.</p><ul class="tags"><li>PyTorch</li><li>OpenCV</li><li>Grad-CAM</li></ul>
 <div class="links"><button data-open="medvision">Case study <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></article></div></section><dialog id="case-auratrade" aria-labelledby="title-auratrade"><div class="modal-head"><span>Web · Real-time data</span><button class="icon-btn dismiss" aria-label="Close case study"><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="modal-inner"><h2 id="title-auratrade">AuraTrade</h2><p class="case-category">Financial technology · Full-stack application</p><ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>MongoDB</li><li>Redis</li></ul><img src="assets/images/auratrade.webp" alt="AuraTrade project preview" loading="lazy" decoding="async" width="1376" height="768">
 <div class="case-content">
@@ -115,44 +181,14 @@ try{
 <section data-fx="enter"><div class="case-eyebrow">04 / Explore</div><h3>How it works</h3><p>Inspect the original image alongside its heatmap to understand the model's response.</p><p class="case-note">Educational research prototype only. It is not clinically validated and must not be used for patient diagnosis.</p></section>
 </div>
 <div class="links"><button data-next="auratrade">Next project <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></dialog>
-<section class="tinted" id="about"><div class="wrap block about">
-<figure data-fx="portrait"><img src="assets/images/immanuvel.webp" alt="Immanuvel Stanley A" loading="lazy" width="1592" height="2048"></figure>
-<div><div class="intro" data-fx="headline"><div class="kicker">Introduction</div><h2>About me<span>.</span></h2></div>
-<p data-fx="rise">I’m Immanuvel, a Computer Science graduate from Chennai. I like building interfaces that make complex data easier to understand, from live market charts to visual explanations of AI predictions.</p>
-<div id="beyond-code" data-fx="rise"><p>I also trained in automotive electrical diagnostics. I debug software the same way I trace a fault through a wiring diagram. I reproduce the problem, follow the signal and test one assumption at a time.</p>
-<a href="#automotive" class="textlink">Try the automotive demo <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></section>
-<section id="skills"><div class="wrap block"><div class="intro" data-fx="headline"><div class="kicker">Tools I use</div><h2>Technical skills<span>.</span></h2></div><div class="skill-grid">
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/react.svg" alt="" width="32" height="32" loading="lazy">Frontend</h3>
-<ul class="tags"><li>React</li><li>Next.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I built reusable React views for AuraTrade’s watchlists and charts.</p></div></details>
-</article>
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/typescript.svg" alt="" width="32" height="32" loading="lazy">Programming</h3>
-<ul class="tags"><li>TypeScript</li><li>Python</li><li>JavaScript</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I used TypeScript to keep Elementro’s editor and preview in sync.</p></div></details>
-</article>
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/nodejs.svg" alt="" width="32" height="32" loading="lazy">Backend &amp; APIs</h3>
-<ul class="tags"><li>Node.js</li><li>Express</li><li>FastAPI</li><li>Django</li><li>REST</li><li>Socket.IO</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>In AuraTrade, Socket.IO delivers price changes while REST requests load saved data.</p></div></details>
-</article>
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/mysql.svg" alt="" width="32" height="32" loading="lazy">Databases</h3>
-<ul class="tags"><li>SQL</li><li>MySQL</li><li>MongoDB</li><li>Supabase</li><li>PostgreSQL</li><li>Redis</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I worked with relational data in MySQL during my internship at SkyllX.</p></div></details>
-</article>
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/python.svg" alt="" width="32" height="32" loading="lazy">AI &amp; machine learning</h3>
-<ul class="tags"><li>OpenAI API</li><li>LangChain</li><li>PyTorch</li><li>OpenCV</li><li>Pandas</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>I built a generative AI capstone and used Grad-CAM to visualise how a model processes images.</p></div></details>
-</article>
-<article class="skill" data-fx="skill">
-<h3><img src="assets/images/icons/figma.svg" alt="" width="32" height="32" loading="lazy">Design &amp; delivery</h3>
-<ul class="tags"><li>Figma</li><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Vercel</li><li>AWS fundamentals</li></ul>
-<details><summary>How I use it <svg class="ico plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><div><p>At Retech Solutions I refined Figma prototypes for three products and helped test the resulting features.</p></div></details>
-</article></div></div></section>
-<section class="tinted" id="experience"><div class="wrap block split"><div><div class="intro" data-fx="headline"><div class="kicker">My journey</div><h2>Experience &amp; education<span>.</span></h2></div><a class="textlink" href="resume.html">View résumé <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="timeline"><article data-fx="line"><time>Sep – Dec 2026</time><h3>AI Full Stack Developer Intern</h3><strong>SkyllX · Bengaluru</strong><p>Built a generative AI capstone with the OpenAI API and LangChain. Worked with Python, React, REST APIs, JWT authentication and MySQL.</p></article><article data-fx="line"><time>Jun – Jul 2024</time><h3>UI/UX Designer Intern</h3><strong>Retech Solutions · Chennai</strong><p>Prototyped interfaces for three products in Figma. Refined user flows with team feedback, tested features and reported issues to developers.</p></article><article data-fx="line"><time>2022 – 2026</time><h3>B.E. in Computer Science</h3><strong>Saveetha Engineering College · Chennai</strong><p>Graduated with a CGPA of 7.8. Studied data structures, databases, machine learning and software engineering.</p></article></div></div></section><section class="wrap block split" id="certifications"><div class="intro" data-fx="headline"><div class="kicker">Learning</div><h2>Credentials<span>.</span></h2></div><ul class="credentials"><li data-fx="slide"><span>Machine Learning Foundations</span><small>AWS</small></li><li data-fx="slide"><span>Applied AI Learning Challenge</span><small>Microsoft</small></li><li data-fx="slide"><span>Cloud Computing</span><small>NPTEL · IIT Kharagpur</small></li><li data-fx="slide"><span>Introduction to Internet of Things</span><small>NPTEL · IIT Kharagpur</small></li><li data-fx="slide"><span>Automotive Service & Diagnostics</span><small>Cars Only</small></li></ul></section>
+
+<section class="tinted" id="experience"><div class="wrap block split"><div><div class="intro" data-fx="headline"><div class="kicker">My journey</div><h2>Experience &amp; education<span>.</span></h2></div><a class="textlink" href="resume.html">View résumé <svg class="ico right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="timeline"><article data-fx="line"><time>Sep – Dec 2026</time><h3>AI Full Stack Developer Intern</h3><strong>SkyllX · Bengaluru</strong><p>Built a generative AI capstone with the OpenAI API and LangChain. Worked with Python, React, REST APIs, JWT authentication and MySQL.</p></article><article data-fx="line"><time>Jun – Jul 2024</time><h3>UI/UX Designer Intern</h3><strong>Retech Solutions · Chennai</strong><p>Prototyped interfaces for three products in Figma. Refined user flows with team feedback, tested features and reported issues to developers.</p></article><article data-fx="line"><time>2022 – 2026</time><h3>B.E. in Computer Science</h3><strong>Saveetha Engineering College · Chennai</strong><p>Graduated with a CGPA of 7.8. Studied data structures, databases, machine learning and software engineering.</p></article></div></div></section><section class="wrap block split" id="certifications"><div class="intro" data-fx="headline"><div class="kicker">Learning</div><h2>Credentials<span>.</span></h2></div><ul class="credentials">
+  <li data-fx="slide"><div class="issuer aws"><img loading="lazy" decoding="async" width="76" height="46" src="assets/images/aws_logo.svg" alt=""></div><div><span>Machine Learning Foundations</span><small>AWS</small></div></li>
+  <li data-fx="slide"><div class="issuer microsoft"><img loading="lazy" decoding="async" width="76" height="46" src="assets/images/microsoft_logo.svg" alt=""></div><div><span>Applied AI Learning Challenge</span><small>Microsoft</small></div></li>
+  <li data-fx="slide"><div class="issuer nptel"><img loading="lazy" decoding="async" width="76" height="46" src="assets/images/nptel_logo.jpg" alt=""></div><div><span>Cloud Computing</span><small>NPTEL · IIT Kharagpur</small></div></li>
+  <li data-fx="slide"><div class="issuer nptel"><img loading="lazy" decoding="async" width="76" height="46" src="assets/images/nptel_logo.jpg" alt=""></div><div><span>Introduction to Internet of Things</span><small>NPTEL · IIT Kharagpur</small></div></li>
+  <li data-fx="slide"><div class="issuer carsonly"><img loading="lazy" decoding="async" width="76" height="46" src="assets/images/compact/carsonly_logo.webp" alt=""></div><div><span>Automotive Service & Diagnostics</span><small>Cars Only</small></div></li>
+</ul></section>
 <section class="auto-demo" id="automotive">
 <div class="wrap block bench">
 <div class="guide">

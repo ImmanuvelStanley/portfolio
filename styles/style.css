@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--header)}
-@media(prefers-reduced-motion:no-preference){html.ready:not(.paused){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){html.ready{scroll-behavior:smooth}}
 body,h1,h2,h3,ul,p,figure{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{color:#fff;background:#693ad9}
@@ -42,7 +42,7 @@ a:hover .down,a:hover .download{transform:translateY(3px)}
 .block{padding-block:var(--space)}
 .skip{position:fixed;left:15px;top:-100px;background:var(--ink);color:var(--bg);padding:12px;z-index:50}
 .skip:focus{top:10px}
-header{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:20;border-bottom:1px solid transparent}
+header{position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid transparent}
 header.stuck{border-color:var(--stroke)}
 .bar,nav,.tools,.btn,.actions,.social,.status,.links,.links>*,.textlink,.section-top,.filters,footer .wrap,footer a,.email,.tags,.strip .wrap,.logos,.logos>div,.modal-head,.credentials li{display:flex;align-items:center}
 .bar{height:var(--header);justify-content:space-between;position:relative}
@@ -67,15 +67,15 @@ nav a[aria-current]:after{transform:translateX(-50%) scale(1)}
   box-shadow:inset 0 1px 0 #ffffff40,0 5px 24px #7b40e52b;
 }
 .blue:hover{color:#fff;box-shadow:0 8px 30px #7b40e560,inset 0 0 0 1px #c9aaff}
-.outline,.theme,.motion{border:1px solid var(--stroke);background:color-mix(in srgb,var(--surface) 70%,transparent)}
-.outline:hover,.theme:hover,.motion:hover{border-color:var(--blue)}
+.outline,.theme{border:1px solid var(--stroke);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.outline:hover,.theme:hover{border-color:var(--blue)}
 .btn:hover{transform:translateY(-3px)}
 .btn:active{transform:scale(.98)}
 .actions{gap:14px;flex-wrap:wrap}
 #hero{position:relative;isolation:isolate;overflow:hidden}
 .status{animation:enter .6s var(--snap) backwards}
 .status i{width:7px;height:7px;border-radius:50%;background:#33d49b;box-shadow:0 0 0 5px #21c79418;margin:0 5px;position:relative}
-.status i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #0abd73;animation:pulse 3.2s infinite}
+.status i:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #0abd73;animation:pulse 2s 2 forwards}
 .social{gap:16px;margin-left:-6px}
 .social a{display:grid;place-items:center;width:35px;height:35px;color:var(--muted);font-size:19px;border-radius:10px}
 .social a:hover{transform:translateY(-3px)}
@@ -146,10 +146,10 @@ figure{border-radius:26px;overflow:hidden;aspect-ratio:4/4.6}
 figure img{object-fit:cover;width:100%;height:100%;object-position:50% 18%;transition:transform 1s var(--snap)}
 figure:hover img{transform:scale(1.045)}
 .about p,#contact p,.sub p,.lab p{margin-top:22px;font-size:18px;max-width:59ch;letter-spacing:-.018em}
-.credentials li{padding:19px 0}
+.credentials li{padding:17px 0}
 .credentials span{font-size:18px}
 small{font-size:14px;color:var(--muted)}
-.credentials small{text-align:right}
+.credentials small{display:block;margin-top:2px}
 .email{gap:6px;margin:25px 0 0;font-size:clamp(16px,1.4vw,20px)}
 #copied{display:block;margin-bottom:12px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -183,7 +183,10 @@ footer .wrap{padding-block:35px;font-size:14px;color:var(--muted);flex-wrap:wrap
 @keyframes logo{from{opacity:0;transform:translateY(8px) scale(.88)}}
 @keyframes card{from{opacity:0;transform:translateY(18px) scale(.99)}}
 @keyframes portrait{from{clip-path:inset(20% 0 round 36px)}to{clip-path:inset(0 round 26px)}}
-.played{animation:var(--fx,enter) .55s var(--snap) var(--delay,0s) backwards}
+.played{animation:var(--fx,enter) .48s var(--snap) var(--delay,0s) backwards}
+/* Animate panels together instead of stacking animations on each nested element. */
+:is(.skill,.summary,.timeline article,.case-content section,.social) .played{animation:none}
+.out-of-view *{animation-play-state:paused!important}
 @media(max-width:1050px){
 .wrap{width:90%}.tools{gap:8px}nav{gap:20px}
 .strip .wrap{gap:3%}.strip .wrap>span{padding-right:3%}
@@ -226,7 +229,7 @@ nav.open{grid-template-columns:repeat(2,1fr)}
 figure{width:100%;aspect-ratio:1.2}figure img{object-position:center 10%}
 .links{gap:16px;font-size:14px}.summary{padding:24px}
 .timeline{margin-left:5px}.timeline article{padding-left:22px}
-.credentials li{flex-direction:column;gap:3px;align-items:start}
+
 form{grid-template-columns:1fr}footer .wrap{justify-content:center;gap:12px 32px}footer span{width:100%;text-align:center}
 .lab .filters{border-radius:20px;flex-wrap:wrap}.lab .filters button{font-size:13px;padding:9px}
 .scope{padding:8px;font-size:12px}.scope span+span{margin-left:6px}
@@ -236,8 +239,6 @@ form{grid-template-columns:1fr}footer .wrap{justify-content:center;gap:12px 32px
 .status{font-size:12px}.summary{padding:20px}.summary .links{font-size:13px;column-gap:12px}.tools{gap:0}.brand svg{width:36px}
 .links{gap:12px}.email{font-size:15px}.email .icon-btn{width:30px}
 }
-.paused *,.paused *:before,.paused *:after{animation:none!important;transition:none!important}
-html.paused{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition:none!important}
@@ -252,7 +253,7 @@ html{scroll-behavior:auto}
 @keyframes readPage{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @supports (animation-timeline:scroll(root block)){
   @media(prefers-reduced-motion:no-preference){
-    html:not(.paused) .progress{animation:readPage auto linear both;animation-timeline:scroll(root block)}
+    html .progress{animation:readPage auto linear both;animation-timeline:scroll(root block)}
   }
 }
 .tools{gap:7px}
@@ -262,7 +263,7 @@ html{scroll-behavior:auto}
 @media(min-width:901px) and (max-width:1100px){nav{margin-left:0;gap:15px}nav a{font-size:14px}.tools{gap:0}.bar .dark{min-height:42px;padding:0 15px}}
 @media(max-width:470px){.tools{gap:1px}.tools .dark{margin-left:1px;min-height:40px;padding:0 13px}}
 @media(max-width:360px){.tools .icon-btn{width:36px}.tools .dark{font-size:13px;gap:5px;padding:0 10px}}
-#about{border-top:1px solid var(--stroke)}
+.wrap-skills .block{border-bottom:1px solid var(--stroke)}
 .skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:38px;align-items:stretch}
 .skill{display:flex;flex-direction:column;background:var(--surface);border-radius:22px;border:1px solid var(--stroke);padding:26px;transition:border-color .3s,box-shadow .3s,translate .32s var(--snap)}
 .skill h3{font-size:clamp(19px,1.55vw,23px);display:flex;align-items:center;gap:12px;min-height:38px;letter-spacing:-.038em}
@@ -360,7 +361,7 @@ html{scroll-behavior:auto}
 }
 @media(max-width:360px){.bus-bar,.meters small{font-size:10px}.buttons button{font-size:11px}}
 /* Entrance motion stays independent of the interactive controls. */
-@keyframes headline{from{opacity:.12;clip-path:inset(0 68% 0 0);translate:0 12px}to{clip-path:inset(-12%)}}
+@keyframes headline{from{opacity:.18;translate:0 12px}}
 @keyframes fieldIn{from{opacity:.1;translate:0 14px;scale:.985}}
 @keyframes skill{from{opacity:.12;transform:perspective(740px) rotateX(7deg) translateY(18px)}}
 @keyframes sweep{from{opacity:.15;translate:-11px 0}}
@@ -371,14 +372,12 @@ html{scroll-behavior:auto}
 @keyframes glide{from{opacity:.35;translate:0 12px;scale:.97}}
 @keyframes mark{from{opacity:.15;rotate:-9deg;scale:.82}}
 @media(prefers-reduced-motion:no-preference){
-html:not(.paused) .brand{animation:mark .65s var(--snap) both}
-html:not(.paused) .bar .tools,html:not(.paused) .bar nav a{animation:settle .6s var(--snap) backwards}
+html .brand{animation:mark .65s var(--snap) both}
+html .bar .tools,html .bar nav a{animation:settle .6s var(--snap) backwards}
 nav a:nth-child(2){animation-delay:60ms!important}nav a:nth-child(3){animation-delay:110ms!important}
 nav a:nth-child(4){animation-delay:160ms!important}nav a:nth-child(5){animation-delay:210ms!important}nav a:nth-child(6){animation-delay:260ms!important}
 .played .kicker:before{transform-origin:left;animation:underline .65s var(--snap) both}
 .played .timeline,.timeline .played:before{animation:pop .62s var(--snap) backwards}
-.skill.played img{animation:mark .68s var(--snap) backwards}
-.project.played .preview img{animation:glide .7s var(--snap) backwards}
 dialog[open] .modal-inner>img{animation:glide .55s var(--snap) backwards}
 dialog[open] .modal-inner>h2,dialog[open] .modal-inner>p,dialog[open] .links,dialog[open] .tags li{animation:enter .4s var(--snap) backwards}
 .skill details[open] summary .ico{transform:rotate(135deg)}
@@ -447,17 +446,31 @@ nav a:hover:after{transform:translateX(-50%) scale(.6)}
 .signature span{display:block;width:fit-content;animation:signature .84s var(--snap) backwards}
 .signature span+span{
   background:var(--accent);color:transparent;background-clip:text;-webkit-background-clip:text;
-  word-spacing:.06em;padding:0 .1em .18em 0;margin-bottom:-.18em;animation-delay:90ms;
+  padding:0 .1em .18em 0;margin-bottom:-.18em;animation-delay:90ms;
 }
 .role{font:700 clamp(24px,2.15vw,32px)/1.3 var(--font);letter-spacing:-.045em;animation:enter .66s .16s var(--snap) backwards}
 .copy p{font-size:clamp(16px,1.29vw,19px);max-width:26em;letter-spacing:-.018em;line-height:1.65;margin-top:12px;animation:enter .74s .21s var(--snap) backwards}
 .copy .actions{margin-top:32px;animation:enter .7s .28s var(--snap) backwards}
-.stage{position:relative;justify-self:center;width:min(100%,max(490px,64svh));aspect-ratio:1;animation:assemble 1.25s var(--snap) backwards}
-.stage:before{content:"";position:absolute;inset:-9%;background:radial-gradient(closest-side,var(--haze),transparent)}
-#orbit{position:absolute;width:122%;height:122%;top:-11%;left:-9%;display:block}
-.motion{position:absolute;bottom:0;right:0;color:var(--muted);font-size:14px}
-.motion[hidden],.play,.paused .pause{display:none}
-.paused .play{display:block}
+
+/* The main illustration and two independently moving glass panels. */
+.stage{position:relative;justify-self:center;width:100%;aspect-ratio:720/620}
+.stage:before{
+  content:"";position:absolute;inset:-10% -21%;pointer-events:none;
+  background:repeating-linear-gradient(25deg,var(--stroke) 0 1px,transparent 1px 40px),
+             repeating-linear-gradient(-25deg,var(--stroke) 0 1px,transparent 1px 40px);
+  opacity:.58;mask-image:radial-gradient(ellipse closest-side,#000 25%,transparent 100%);
+}
+.studio{position:absolute;width:114%;left:-5%;top:-7%;height:114%;animation:buildDesk .85s var(--snap) backwards}
+.studio>*{position:absolute;transition:transform .55s cubic-bezier(.16,.74,.22,1);pointer-events:none}
+.desk{width:100%;inset:0}
+.insights{width:29.167%;top:12.8%;left:62.5%;animation:panel .82s .25s var(--snap) backwards}
+.code-tile{width:17.5%;left:5.5%;top:16%;animation:panel .82s .12s var(--snap) backwards}
+.trend{stroke-dasharray:1;animation:plotLine 1.35s .6s var(--snap) backwards}
+.ticker{transform-box:fill-box;transform-origin:center;animation:blink 1.2s 1.6s 2 ease-out both}
+@keyframes plotLine{from{stroke-dashoffset:1}}
+@keyframes blink{0%{scale:.4}100%{scale:1.65;opacity:0}}
+@keyframes panel{from{translate:0 19%;opacity:0}}
+@keyframes buildDesk{from{opacity:0;translate:0 5%;scale:.94}}
 .hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:94px;
   color:var(--muted);font-size:13px;animation:enter .75s .38s var(--snap) backwards}
 .hero-foot .social{gap:12px}
@@ -465,10 +478,10 @@ nav a:hover:after{transform:translateX(-50%) scale(.6)}
 .location{justify-self:end}
 .location svg{color:var(--blue);width:18px;height:18px}
 .explore span{display:grid;justify-items:center;width:17px;height:26px;border:1.5px solid currentColor;border-radius:14px}
-.explore span:before{content:"";margin-top:5px;background:var(--blue);width:3px;height:6px;border-radius:4px;animation:scrollCue 2.4s infinite}
+.explore span:before{content:"";margin-top:5px;background:var(--blue);width:3px;height:6px;border-radius:4px;animation:scrollCue 2s 2}
 @keyframes scrollCue{0%,100%{opacity:.4}50%{translate:0 6px;opacity:1}}
 @keyframes signature{from{opacity:0;clip-path:inset(0 0 100%);translate:0 .35em}to{clip-path:inset(-25%)}}
-@keyframes assemble{from{opacity:0;scale:.8;rotate:-12deg}}
+
 @media(forced-colors:active){.signature span+span{color:CanvasText}}
 @media(max-width:1050px){
   .hero-grid{min-height:min(700px,calc(100svh - 165px));padding-block:62px}
@@ -492,9 +505,7 @@ nav a:hover:after{transform:translateX(-50%) scale(.6)}
   .role{font-size:23px}
   .copy p{margin-top:9px;font-size:16px}
   .copy .actions{justify-content:center;margin-top:23px;gap:10px}
-  .stage{width:min(77vw,390px);margin:34px auto 10px}
-  #orbit{left:-11%}
-  .motion{bottom:0;right:-3vw}
+  .stage{width:min(88vw,430px);margin:38px auto 12px}
   .hero-foot{display:flex;justify-content:space-between;height:74px}
   .hero-foot .social{gap:6px}
   .explore{display:none}
@@ -512,7 +523,7 @@ h2 span{color:var(--blue)}
   box-shadow:0 18px 52px -24px var(--haze);translate:0 -4px
 }
 .preview:focus-visible{outline-offset:-4px}
-.preview img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .9s var(--snap)}
+.preview img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .6s var(--snap)}
 .preview:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 34%,#ffffff25,transparent 65%);translate:-100% 0;pointer-events:none}
 .preview:is(:hover,:focus-visible):after{translate:100% 0;transition:translate .95s var(--snap)}
 .preview span{z-index:1;color:white;background:#10102199;border:1px solid #ffffff59;backdrop-filter:blur(12px);transition:background .4s,transform .4s}
@@ -555,8 +566,8 @@ dialog::backdrop{background:#050411b5;animation:fade .32s both}
 /* Profile, experience and contact */
 .tinted{border-block:1px solid var(--stroke)}
 .about figure{box-shadow:12px 12px 0 var(--fog);border:1px solid var(--stroke)}
-.about figure img{filter:saturate(.67);transition:filter .55s,transform .8s var(--snap)}
-.about figure:hover img{filter:saturate(1)}
+.about figure img{transition:transform .65s var(--snap)}
+
 .skill summary{padding-block:16px 4px}
 .skill details[open] p{animation:enter .5s var(--snap) backwards}
 .timeline{position:relative}
@@ -566,8 +577,32 @@ dialog::backdrop{background:#050411b5;animation:fade .32s both}
 .timeline article:hover:before{box-shadow:0 0 0 6px var(--fog),0 0 18px var(--blue)}
 .timeline .played:after{animation:traceLine .8s var(--snap) backwards}
 @keyframes traceLine{from{scale:1 0}}
-.credentials li{transition:padding .4s var(--snap),color .3s}
-.credentials li:hover{padding-left:10px;color:var(--blue)}
+
+.credentials li{justify-content:flex-start;gap:20px;transition:color .25s}
+.credentials li:hover{color:var(--blue)}
+.credentials span{display:block;line-height:1.4}
+.issuer{
+  width:92px;height:56px;flex:none;display:grid;place-items:center;background:white;
+  border-radius:12px;box-shadow:0 0 0 1px var(--stroke);overflow:hidden;
+  transition:transform .35s var(--snap)
+}
+.issuer img{object-fit:contain;width:82px;height:44px}
+.issuer.microsoft img{width:33px}
+.issuer.aws{background:#232f3e}
+.issuer.aws img{width:57px}
+.issuer.carsonly img{width:100%;height:100%;object-fit:cover;position:absolute}
+.issuer.carsonly{position:relative}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .credentials li:hover .issuer{transform:translateY(-2px) scale(1.04)}
+}
+@media(max-width:560px){
+  .credentials li{gap:14px}
+  .credentials span{font-size:16px}
+  .issuer{width:76px;height:48px;border-radius:9px}
+  .issuer img{width:68px}
+  .issuer.microsoft img{width:28px}
+  .issuer.aws img{width:51px}
+}
 .auto-demo{background:radial-gradient(ellipse at 72% 53%,var(--haze),transparent 63%),var(--washed)}
 .guide li b{transition:transform .4s var(--snap)}
 .guide li:hover b{transform:translateX(4px)}
@@ -588,7 +623,7 @@ footer{border-top:1px solid var(--stroke)}
 @media(max-width:720px){
   .about{gap:48px}
   .about figure{box-shadow:6px 6px 0 var(--fog)}
-    .credentials small{text-align:left}
+
 }
 @media(max-width:380px){
   .copy .actions .btn{padding-inline:12px;font-size:13px}
@@ -596,5 +631,5 @@ footer{border-top:1px solid var(--stroke)}
   #contact .email{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  .project:hover,.skill:hover,.credentials li:hover,.btn:hover,.preview:hover img,.preview:hover span{transform:none;translate:none}
+  .project:hover,.skill:hover,.btn:hover,.preview:hover img,.preview:hover span{transform:none;translate:none}
 }
