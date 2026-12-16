@@ -30,7 +30,7 @@ a:hover .down,a:hover .download{transform:translateY(3px)}
 .block{padding-block:var(--space)}
 .skip{position:fixed;left:15px;top:-100px;background:var(--ink);color:var(--bg);padding:12px;z-index:50}
 .skip:focus{top:10px}
-header{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:20;border-bottom:1px solid transparent}
+header{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:20;border-bottom:1px solid transparent}
 header.stuck{border-color:var(--stroke)}
 .bar,nav,.tools,.btn,.actions,.social,.status,.links,.links>*,.textlink,.section-top,.filters,footer .wrap,footer a,.email,.tags,.strip .wrap,.logos,.logos>div,.modal-head,.credentials li{display:flex;align-items:center}
 .bar{height:var(--header);justify-content:space-between;position:relative}
@@ -66,6 +66,23 @@ nav a[aria-current]:after{transform:translateX(-50%) scale(1)}
 h1{font-size:clamp(68px,7.55vw,106px);line-height:1.01;letter-spacing:-.062em;margin:26px 0 24px -0.052em}
 h1>span{display:block;animation:name .95s var(--snap) both}
 h1>span+span{animation-delay:.105s}
+#hero h1>span{white-space:nowrap}
+#hero .initial{display:inline-block;animation:initialIn .58s .37s var(--snap) backwards}
+#hero .dot{
+  display:inline-block;vertical-align:baseline;overflow:hidden;
+  width:.132em;height:.132em;margin-inline:-.012em .074em;
+  color:transparent;background:var(--blue);border-radius:50%;
+  transform-origin:50% 100%;animation:dotLand .76s .47s backwards;
+}
+@keyframes initialIn{from{opacity:0;transform:translateX(.17em)}}
+@keyframes dotLand{
+  0%{opacity:0;transform:translateY(-.48em) scale(.63);animation-timing-function:ease-in}
+  38%{opacity:1;transform:scale(1.16,.84);animation-timing-function:ease-out}
+  60%{transform:translateY(-.12em) scale(.96,1.04);animation-timing-function:ease-in}
+  80%{transform:scale(1.06,.95);animation-timing-function:ease-out}
+  100%{transform:none}
+}
+@media(forced-colors:active){#hero .dot{background:CanvasText;forced-color-adjust:none}}
 .copy p{font-size:clamp(18px,1.42vw,21px);max-width:26em;letter-spacing:-.026em;line-height:1.6;animation:enter .85s .16s var(--snap) both}
 .copy strong{color:var(--ink)}
 .copy .actions{margin:32px 0;animation:enter .75s .24s var(--snap) both}
@@ -198,9 +215,9 @@ canvas{display:block;width:100%;height:clamp(160px,25vw,330px);margin-bottom:10p
 @keyframes slide{from{opacity:0;transform:translateX(-14px)}}
 @keyframes line{from{opacity:0;transform:translateY(-12px)}}
 @keyframes logo{from{opacity:0;transform:translateY(8px) scale(.88)}}
-@keyframes card{from{opacity:0;transform:translateY(32px) scale(.98)}}
+@keyframes card{from{opacity:0;transform:translateY(18px) scale(.99)}}
 @keyframes portrait{from{clip-path:inset(20% 0 round 36px)}to{clip-path:inset(0 round 26px)}}
-.played{animation:var(--fx,enter) .72s var(--snap) var(--delay,0s) backwards}
+.played{animation:var(--fx,enter) .55s var(--snap) var(--delay,0s) backwards}
 @media(max-width:1050px){
 .wrap{width:90%}.tools{gap:8px}nav{gap:20px}
 .hero-grid{min-height:auto;padding-block:70px}
@@ -278,7 +295,13 @@ html{scroll-behavior:auto}
 @media(max-width:720px){.copy{max-width:100%}.copy .social a{width:42px;height:42px}}
 @media(max-width:370px){.wrap{width:92%}.copy .actions{gap:6px}.actions .btn{font-size:13px;padding-inline:13px}.status{font-size:11px}.summary{padding-inline:16px}.summary .links{column-gap:10px}.summary .links>*{gap:3px}.email{font-size:14px}.sub h1{font-size:36px}}
 /* The skills list combines the previous tool strip and examples. */
-.progress{height:2px;position:absolute;bottom:0;inset-inline:0;transform-origin:left;background:linear-gradient(90deg,var(--blue),#21bfbb);transform:scaleX(var(--progress,0))}
+.progress{height:2px;position:absolute;bottom:0;inset-inline:0;transform-origin:left;background:linear-gradient(90deg,var(--blue),#21bfbb);transform:scaleX(0)}
+@keyframes readPage{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:scroll(root block)){
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.paused) .progress{animation:readPage auto linear both;animation-timeline:scroll(root block)}
+  }
+}
 .tools{gap:7px}
 
 .tools .dark{margin-left:6px}
@@ -460,9 +483,10 @@ body{isolation:isolate}
 .ribbon{position:absolute;inset:0;width:100%;height:100%;border-radius:38%;isolation:isolate}
 .fold{position:absolute;inset:3% 1% 4% 6%;transform:perspective(980px) rotateX(var(--tilt,0deg)) rotateY(var(--turn,0deg));transition:transform .7s var(--snap);animation:suspend 7.5s ease-in-out infinite;pointer-events:none}
 .fold img{width:100%;height:100%;user-select:none}
-.fold::after{
-  content:"";position:absolute;inset:0;mask:url(../assets/art/ribbon.webp) center/contain no-repeat;
-  background:linear-gradient(115deg,transparent 39%,var(--sheen) 49%,transparent 56%) 100% 0/340% 100% no-repeat;
+.shine{position:absolute;inset:0;overflow:hidden;mask:url(../assets/art/ribbon.webp) center/contain no-repeat}
+.shine::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 39%,var(--sheen) 49%,transparent 56%);
   animation:glint 10s ease-in-out infinite;
 }
 .float-icon{
@@ -489,7 +513,7 @@ footer .pause-btn span{white-space:nowrap}
 @keyframes stream{from{transform:translate3d(-2%,4%,0) rotate(-3deg)}to{transform:translate3d(3%,-5%,0) rotate(3deg)}}
 @keyframes counterflow{from{transform:scaleY(-1) translate3d(2%,-7%,0)}to{transform:scaleY(-1) translate3d(-4%,7%,0)}}
 @keyframes suspend{0%,100%{translate:0 1%;rotate:-2deg}50%{translate:0 -2.5%;rotate:3deg}}
-@keyframes glint{0%,8%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes glint{0%,8%{transform:translateX(-80%)}55%,100%{transform:translateX(80%)}}
 @keyframes glow{50%{transform:scale(1.23);opacity:.63}}
 @keyframes breathe{50%{transform:scale(.82);opacity:.66}}
 @keyframes buoy{50%{translate:0 -13%}}
@@ -507,5 +531,10 @@ footer .pause-btn span{white-space:nowrap}
   footer .wrap{column-gap:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .fold::after{display:none}
+  .shine{display:none}
 }
+
+/* Keep the hero at its current frame while the rest of the page is visible. */
+#hero.out-of-view :is(.fold,.float-icon,.gleam),
+#hero.out-of-view :is(.stage,.currents)::before,
+#hero.out-of-view :is(.stage,.currents,.shine,.status i)::after{animation-play-state:paused}

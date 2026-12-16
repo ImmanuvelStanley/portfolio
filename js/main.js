@@ -33,24 +33,66 @@ document.addEventListener('focusin',e=>{
   if(nav.classList.contains('open')&&!$('header').contains(e.target))toggleMenu(false);
 });
 const bar = $('header');
-const sections = all('nav a[href^="#"]').map(a => [a, $(a.hash)]);
-let last, ticking=false;
+const progress = $('.progress');
+const scrollTimeline = CSS.supports('animation-timeline: scroll(root block)');
+const sections = all('nav a[href^="#"]').map(link=>({link,section:$(link.hash)})).filter(item=>item.section);
+const contactLink = sections.find(item=>item.link.hash==='#contact')?.link;
+let last, ticking=false, viewHeight=0, scrollRange=0, stuck=false;
+
+// Cache document coordinates, including changes from filters, details and fonts.
+function measurePage(){
+  viewHeight=innerHeight;
+  scrollRange=Math.max(1,html.scrollHeight-viewHeight);
+  const y=scrollY;
+  for(const item of sections)item.top=item.section.getBoundingClientRect().top+y;
+  syncNavigation();
+}
 function syncNavigation(){
-  ticking=false;
-  bar.classList.toggle('stuck',scrollY>10);
-  bar.style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/Math.max(html.scrollHeight-innerHeight,1))));
+  const y=scrollY;
+  const threshold=y+viewHeight*.34;
   let current;
-  for(const [a,section] of sections) if(section && section.getBoundingClientRect().top < innerHeight*.34) current=a;
-  if(innerHeight+scrollY>=html.scrollHeight-4 && $('#contact')) current=$('nav .mobile');
+  for(const item of sections)if(item.top<threshold)current=item.link;
+  if(contactLink && y>=scrollRange-4)current=contactLink;
+  if(stuck!==(y>10)){
+    stuck=y>10;
+    bar.classList.toggle('stuck',stuck);
+  }
+  if(!scrollTimeline || !motion()){
+    progress.style.transform='scaleX('+Math.min(1,Math.max(0,y/scrollRange))+')';
+  }
   if(current!==last){
     last?.removeAttribute('aria-current');
     current?.setAttribute('aria-current','location');
     last=current;
   }
 }
-syncNavigation();
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(syncNavigation)}},{passive:true});
-addEventListener('resize',syncNavigation);
+function queueNavigation(){
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    syncNavigation();
+  });
+}
+measurePage();
+addEventListener('scroll',queueNavigation,{passive:true});
+addEventListener('resize',measurePage);
+addEventListener('pageshow',measurePage);
+if('ResizeObserver' in window){
+  const layout = new ResizeObserver(measurePage);
+  layout.observe(document.body);
+  for(const {section} of sections)layout.observe(section);
+}else{
+  addEventListener('load',measurePage);
+  document.addEventListener('toggle',measurePage,true);
+  document.addEventListener('click',()=>requestAnimationFrame(measurePage));
+}
+const hero=$('#hero');
+if(hero && 'IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+    hero.classList.toggle('out-of-view',!entry.isIntersecting);
+  },{rootMargin:'60px 0px'}).observe(hero);
+}
 
 const ribbon = $('.ribbon');
 if(ribbon){
@@ -88,7 +130,7 @@ if('IntersectionObserver' in window){
       if(!motion() || el.matches(':focus-within'))continue;
       const fx=el.dataset.fx;
       el.style.setProperty('--fx',fx==='rise'?'enter':fx);
-      el.style.setProperty('--delay',Math.min(5,stagger++)*45+'ms');
+      el.style.setProperty('--delay',Math.min(4,stagger++)*30+'ms');
       el.classList.add('played');
       const finish=event=>{
         if(event.target!==el)return;
@@ -99,7 +141,7 @@ if('IntersectionObserver' in window){
       el.addEventListener('animationend',finish);
       el.addEventListener('animationcancel',finish);
     }
-  },{threshold:0.035});
+  },{rootMargin:'80px 0px 96px',threshold:0});
   for(const [selector,fx] of effects) {
     all(selector).forEach(el=>{if(!el.dataset.fx)el.dataset.fx=fx});
   }
@@ -234,6 +276,7 @@ if(canvas){
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshScope()}).observe(canvas);
 }
 function updateMotion(){
+  syncNavigation();
   if(!motion()){
     ribbon?.removeAttribute('style');
     all('.played').forEach(el=>el.classList.remove('played'));
