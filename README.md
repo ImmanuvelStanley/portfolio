@@ -10,7 +10,7 @@
   <a href="https://www.linkedin.com/in/immanuvelstanley/"><img alt="LinkedIn" src="https://img.shields.io/badge/LET'S-CONNECT-0A66C2?style=for-the-badge&labelColor=10182D"></a>
 
   <br><br>
-  <img src="assets/art/ribbon.webp" width="290" alt="Abstract blue ribbon artwork from the portfolio hero" />
+  <img src="assets/art/ribbon.webp" width="290" alt="Blue ribbon from my original portfolio design" />
   <br>
 
   <p><a href="#about">About</a> · <a href="#selected-projects">Projects</a> · <a href="#technology-stack">Tech stack</a> · <a href="#getting-started">Setup</a> · <a href="#contact">Contact</a></p>
@@ -199,14 +199,14 @@ Explore the project previews below. Select **View project details** to expand th
 
 | Feature | Implementation |
 | :--- | :--- |
-| Interactive hero | Staggered blur-to-sharp name reveal, subtle pointer-responsive movement and blue highlights. |
-| Visual identity | Navy and electric-blue accents, custom ribbon artwork and local Manrope/Inter fonts. |
+| Interactive hero | A staggered name reveal and an animated canvas sculpture that responds to the pointer. |
+| Visual identity | Dark and light palettes with violet accents and locally hosted Manrope and Inter fonts. |
 | Light & dark themes | Theme preference saved locally between visits. |
 | Responsive interface | CSS Grid, Flexbox, media queries and mobile navigation. |
 | Project discovery | Category filters, detailed project case studies and interactive examples. |
 | Résumé hub | Dedicated experience page with software and automotive PDF downloads. |
 | Diagnostics lab | Simulated scanner operations, fault states and comparative CAN signal traces. |
-| Accessibility | Semantic markup, keyboard navigation, accessible control labels and reduced-motion support. Automatic ambient motion is time-limited. |
+| Accessibility | Semantic markup, keyboard navigation, accessible control labels and reduced-motion support. The hero has a pause button that remembers the visitor’s preference. The canvas stops animating when offscreen. |
 | Contact | EmailJS integration with client-side validation and a mail-client fallback. |
 | Search discovery | Canonical URLs, Open Graph metadata, sitemap and robots directives. |
 
@@ -258,6 +258,7 @@ Browser
           │
           ├── styles/style.css   Shared design system
           ├── js/main.js          UI, animations, navigation and contact
+          ├── js/orbit.js         Interactive canvas artwork
           ├── js/scanner.js       Simulated diagnostic operations
           └── assets/             Artwork, images, fonts and documents
 
@@ -271,12 +272,13 @@ Contact form ──> EmailJS API
 ```text
 portfolio/
 ├── assets/
-│   ├── art/                  # Brand mark and hero artwork
+│   ├── art/                  # Brand mark and original artwork
 │   ├── images/               # Project previews, portrait and icons
 │   ├── resumes/              # Software and automotive PDF résumés
 │   └── type/                 # Local fonts and font licenses
 ├── js/
 │   ├── main.js               # Shared UI and interactions
+│   ├── orbit.js              # Interactive canvas artwork
 │   └── scanner.js            # Automotive scanner simulation
 ├── styles/
 │   └── style.css             # Themes, layout and motion

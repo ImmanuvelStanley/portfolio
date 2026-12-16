@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,16 +12,22 @@
 <link rel="canonical" href="https://immanuvelstanley-portfolio.vercel.app/resume">
 <link rel="icon" href="assets/art/mark.svg">
 <link rel="preload" href="assets/type/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
-<script>try{document.documentElement.dataset.theme=localStorage.portfolioTheme||'light'}catch{}</script>
+<script>
+addEventListener('pageshow',()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+try{
+  const root=document.documentElement;
+  root.dataset.theme=localStorage.portfolioTheme||'dark';
+  root.classList.toggle('paused',localStorage.portfolioMotion==='off')
+}catch{}
+</script>
 <link rel="stylesheet" href="styles/style.css">
 <script defer src="js/main.js"></script>
 </head>
 <body>
-<div class="atmosphere" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="./#hero" aria-label="Immanuvel Stanley home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 44" fill="#305bff"><path d="M12 3h11L11 41H0zM39 3h23l-3 10H38l-1.5 4H49q10 0 7 9l-2 6q-3 9-13 9H16l3-10h23l1.5-4H31Q21 27 24 18l2-6Q29 3 39 3"/></svg></a>
-<nav id="nav" aria-label="Main"><a href="./#hero">Home</a><a href="./#about">About</a><a href="./#skills">Skills</a><a href="./#projects">Projects</a><a href="./#experience">Experience</a><a href="./#automotive">Automotive</a><a class="mobile" href="./#contact">Contact</a></nav>
+<a class="brand" href="./#hero" aria-label="Immanuvel Stanley home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 44" fill="currentColor"><path d="M12 3h11L11 41H0zM39 3h23l-3 10H38l-1.5 4H49q10 0 7 9l-2 6q-3 9-13 9H16l3-10h23l1.5-4H31Q21 27 24 18l2-6Q29 3 39 3"/></svg></a>
+<nav id="nav" aria-label="Main"><a href="./#hero">Home</a><a href="./#projects">Projects</a><a href="./#about">About</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a><a href="./#automotive">Automotive</a><a class="mobile" href="./#contact">Contact</a></nav>
 <div class="tools"><button class="theme icon-btn" aria-label="Switch theme"><svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button><a class="btn dark" href="./#contact">Let’s talk <svg class="ico up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <button class="menu icon-btn mobile" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ico menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 </div><div class="progress" aria-hidden="true"></div></header>
