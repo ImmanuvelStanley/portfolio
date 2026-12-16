@@ -52,20 +52,21 @@ syncNavigation();
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(syncNavigation)}},{passive:true});
 addEventListener('resize',syncNavigation);
 
-const sculpture = $('.sculpt');
-if(sculpture){
-  sculpture.onclick=()=>{
-    const open=sculpture.getAttribute('aria-pressed')!=='true';
-    sculpture.setAttribute('aria-pressed',String(open));
-    $('#hint span').textContent=open?'Tap to collapse':'Tap to explore';
+const ribbon = $('.ribbon');
+if(ribbon){
+  // Tap to reveal the technologies. Pointer movement tilts the ribbon.
+  ribbon.onclick=()=>{
+    const show=ribbon.getAttribute('aria-pressed')!=='true';
+    ribbon.setAttribute('aria-pressed',String(show));
+    ribbon.setAttribute('aria-label',show?'Hide technology names: React, TypeScript, Python':'Show technology names');
   };
-  sculpture.onpointermove=e=>{
+  ribbon.onpointermove=e=>{
     if(!motion() || e.pointerType==='touch')return;
-    const box=$('.stage').getBoundingClientRect();
-    sculpture.style.setProperty('--x',(0.5-(e.clientY-box.top)/box.height)*16+'deg');
-    sculpture.style.setProperty('--y',((e.clientX-box.left)/box.width-0.5)*19+'deg');
+    const box=ribbon.getBoundingClientRect();
+    ribbon.style.setProperty('--tilt',(0.5-(e.clientY-box.top)/box.height)*13+'deg');
+    ribbon.style.setProperty('--turn',((e.clientX-box.left)/box.width-0.5)*15+'deg');
   };
-  sculpture.onpointerleave=()=>sculpture.removeAttribute('style');
+  ribbon.onpointerleave=()=>ribbon.removeAttribute('style');
 }
 // Give each content group a short entrance when it comes into view.
 const effects = [
@@ -234,10 +235,14 @@ if(canvas){
 }
 function updateMotion(){
   if(!motion()){
-    sculpture?.removeAttribute('style');
+    ribbon?.removeAttribute('style');
     all('.played').forEach(el=>el.classList.remove('played'));
   }
-  all('.pause-btn').forEach(b=>b.setAttribute('aria-label',motion()?'Pause animations':'Resume animations'));
+  all('.pause-btn').forEach(b=>{
+    const label=motion()?'Pause animations':'Resume animations';
+    b.setAttribute('aria-label',label);
+    $('span',b).textContent=label;
+  });
   refreshScope();
 }
 all('.pause-btn').forEach(b=>b.onclick=()=>{
