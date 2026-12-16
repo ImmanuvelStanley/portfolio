@@ -68,7 +68,7 @@ Explore the project previews below. Select **View project details** to expand th
       <h3>CodePlus</h3>
       <p>AI-assisted code review with side-by-side suggestions and line-by-line comparisons.</p>
       <p><code>React</code> <code>Express</code> <code>CodeMirror</code></p>
-      <a href="https://codeplus-two.vercel.app/">Live demo</a> · <a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Case study</a>
+      <a href="https://codeplus-two.vercel.app/">Live demo</a> · <a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Case study</a> · <a href="https://github.com/ImmanuvelStanley/CODEPLUS">Source code</a>
     <details>
         <summary><strong>View project details — CodePlus</strong></summary>
         <p><sub>Full-stack · Generative AI · Developer productivity</sub></p>
@@ -146,7 +146,7 @@ Explore the project previews below. Select **View project details** to expand th
       <h3>MedVision</h3>
       <p>Educational computer vision prototype using Grad-CAM to visualize regions influencing chest X-ray classification.</p>
       <p><code>PyTorch</code> <code>OpenCV</code> <code>Grad-CAM</code></p>
-      <a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Case study</a>
+      <a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Case study</a> · <a href="https://github.com/ImmanuvelStanley/Miniproject">Source code</a>
       <p><sub>Research prototype; not clinically validated.</sub></p>
     <details>
         <summary><strong>View project details — MedVision</strong></summary>
@@ -163,7 +163,7 @@ Explore the project previews below. Select **View project details** to expand th
         <p><strong>My contribution</strong><br>Connected image preprocessing, CNN-based classification and Grad-CAM visualization into an explainability workflow.</p>
         <p><strong>How to explore</strong><br>Open the project case study to review the original-image and heatmap visualization.</p>
         <p><em>Educational research only. The model is not clinically validated and must not be used to diagnose patients.</em></p>
-        <p><a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Open portfolio case study ↗</a></p>
+        <p><a href="https://immanuvelstanley-portfolio.vercel.app/#projects">Open portfolio case study ↗</a> · <a href="https://github.com/ImmanuvelStanley/Miniproject#readme">Project documentation ↗</a></p>
       </details>
     </td>
     <td width="50%" valign="top">
